@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-color-scheme=dark], [data-color-scheme=dark] *));
+
 @theme {
   --font-sans: "Lato", sans-serif;
   --font-mono: ui-monospace, sfmono-regular, consolas, "Liberation Mono", menlo, monospace;
