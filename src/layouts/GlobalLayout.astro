@@ -32,6 +32,33 @@ if (Astro.url.pathname !== "/") {
       rel="stylesheet"
     />
     <ClientRouter />
+    <script is:inline>
+      function validateColorScheme(colorScheme) {
+        return ["light", "dark"].includes(colorScheme);
+      }
+      function setColorScheme() {
+        const mediaQueryList = window.matchMedia("(prefers-color-scheme: dark)");
+
+        mediaQueryList.addEventListener("change", (event) => {
+          if (validateColorScheme(localStorage.getItem("color-scheme"))) {
+            localStorage.removeItem("color-scheme");
+            return;
+          }
+          document.documentElement.dataset.colorScheme = event.matches ? "dark" : "light";
+        });
+
+        const colorScheme = localStorage.getItem("color-scheme");
+
+        if (validateColorScheme(colorScheme)) {
+          document.documentElement.dataset.colorScheme = colorScheme;
+          return;
+        }
+
+        localStorage.removeItem("color-scheme");
+        document.documentElement.dataset.colorScheme = mediaQueryList.matches ? "dark" : "light";
+      }
+      setColorScheme();
+    </script>
   </head>
   <body class="grid grid-rows-[auto_1fr_auto]">
     <GlobalHeader />
