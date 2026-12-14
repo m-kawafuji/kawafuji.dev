@@ -57,6 +57,7 @@ if (Astro.url.pathname !== "/") {
         localStorage.removeItem("color-scheme");
         document.documentElement.dataset.colorScheme = mediaQueryList.matches ? "dark" : "light";
       }
+      document.addEventListener("astro:after-swap", setColorScheme);
       setColorScheme();
     </script>
   </head>
