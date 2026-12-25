@@ -63,6 +63,7 @@ export class Menu {
     for (const menuItemEl of this.menuItemEls) {
       menuItemEl.addEventListener("click", this.#handleMenuItemClick.bind(this));
       menuItemEl.addEventListener("keydown", this.#handleMenuItemKeyDown.bind(this));
+      menuItemEl.addEventListener("mouseover", this.#handleMenuItemMouseOver.bind(this));
     }
 
     window.addEventListener("keydown", this.#handleWindowKeyDown.bind(this));
@@ -159,6 +160,11 @@ export class Menu {
           matchedMenuItemEl?.focus();
         }
     }
+  }
+
+  #handleMenuItemMouseOver(event: MouseEvent) {
+    if (!(event.currentTarget instanceof HTMLElement)) return;
+    event.currentTarget.focus();
   }
 
   #handleWindowKeyDown(event: KeyboardEvent) {
