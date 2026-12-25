@@ -14,9 +14,14 @@
   }
 
   body {
-    color: var(--color-white);
-    background-color: var(--color-gray-950);
+    color: var(--color-gray-950);
+    background-color: var(--color-yellow-50);
     min-height: 100%;
+
+    @variant dark {
+      color: var(--color-white);
+      background-color: var(--color-gray-950);
+    }
   }
 }
 
@@ -49,7 +54,11 @@
     }
 
     a {
+      color: #b61717;
+
+      @variant dark {
       color: #ffdd6e;
+      }
 
       @variant hover {
         text-decoration-line: underline;
@@ -70,10 +79,13 @@
 
     :not(pre) {
       > code {
-        background-color: var(--color-gray-800);
+        background-color: var(--color-yellow-100);
         border-radius: var(--radius-sm);
         padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.25);
-      }
+
+        @variant dark {
+          background-color: var(--color-gray-800);
+        }
     }
   }
 }
