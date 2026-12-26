@@ -85,7 +85,6 @@ export class Menu {
   }
 
   #handleMenuButtonKeyDown(event: KeyboardEvent) {
-    event.preventDefault();
     switch (event.key) {
       case " ":
       case "Enter":
