@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-color-scheme=dark], [data-color-scheme=dark] *));
+
 @theme {
   --font-sans: "Lato", sans-serif;
   --font-mono: ui-monospace, sfmono-regular, consolas, "Liberation Mono", menlo, monospace;
@@ -12,9 +14,14 @@
   }
 
   body {
-    color: var(--color-white);
-    background-color: var(--color-gray-950);
+    color: var(--color-gray-950);
+    background-color: var(--color-yellow-50);
     min-height: 100%;
+
+    @variant dark {
+      color: var(--color-white);
+      background-color: var(--color-gray-950);
+    }
   }
 }
 
@@ -22,7 +29,7 @@
   .post-content {
     h2 {
       overflow-wrap: anywhere;
-      margin-top: calc(var(--spacing) * 10);
+      margin-top: --spacing(10);
       font-size: var(--text-2xl);
       font-weight: var(--font-weight-bold);
       line-height: 1.25;
@@ -30,24 +37,28 @@
 
     h3 {
       overflow-wrap: anywhere;
-      margin-top: calc(var(--spacing) * 8);
+      margin-top: --spacing(8);
       font-size: var(--text-xl);
       font-weight: var(--font-weight-bold);
       line-height: 1.25;
     }
 
     p {
-      margin-block: calc(var(--spacing) * 4);
+      margin-block: --spacing(4);
     }
 
     ul {
-      margin-block: calc(var(--spacing) * 4);
-      padding-left: calc(var(--spacing) * 4);
+      margin-block: --spacing(4);
+      padding-left: --spacing(4);
       list-style-type: disc;
     }
 
     a {
-      color: #ffdd6e;
+      color: #b61717;
+
+      @variant dark {
+        color: #ffdd6e;
+      }
 
       @variant hover {
         text-decoration-line: underline;
@@ -60,18 +71,64 @@
 
     pre {
       border-radius: var(--radius-lg);
-      margin-block: calc(var(--spacing) * 4);
-      max-width: calc(100vw - var(--spacing) * 8);
+      margin-block: --spacing(4);
+      max-width: calc(100vw - --spacing(8));
       overflow: auto;
-      padding: calc(var(--spacing) * 4);
+      padding: --spacing(4);
     }
 
     :not(pre) {
       > code {
-        background-color: var(--color-gray-800);
+        background-color: var(--color-yellow-100);
         border-radius: var(--radius-sm);
-        padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.25);
+        padding: --spacing(0.5) --spacing(1.25);
+
+        @variant dark {
+          background-color: var(--color-gray-800);
+        }
       }
     }
   }
+
+  @variant dark {
+    .astro-code,
+    .astro-code span {
+      color: var(--shiki-dark) !important;
+      background-color: var(--shiki-dark-bg) !important;
+      /* Optional, if you also want font styles */
+      font-style: var(--shiki-dark-font-style) !important;
+      font-weight: var(--shiki-dark-font-weight) !important;
+      text-decoration: var(--shiki-dark-text-decoration) !important;
+    }
+  }
+}
+
+@utility scooped-border-* {
+  border: 1px solid --value(--color-*);
+  background-image:
+    radial-gradient(circle at 0 0, --value(--color-*) 7px, --value(--color-*) 8px, transparent 8px),
+    radial-gradient(
+      circle at 0 100%,
+      --value(--color-*) 7px,
+      --value(--color-*) 8px,
+      transparent 8px
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      --value(--color-*) 7px,
+      --value(--color-*) 8px,
+      transparent 8px
+    ),
+    radial-gradient(
+      circle at 100% 0,
+      --value(--color-*) 7px,
+      --value(--color-*) 8px,
+      transparent 8px
+    );
+  mask-composite: intersect;
+  mask-image:
+    radial-gradient(circle at 0 0, transparent 8px, #000 8px),
+    radial-gradient(circle at 0 100%, transparent 8px, #000 8px),
+    radial-gradient(circle at 100% 100%, transparent 8px, #000 8px),
+    radial-gradient(circle at 100% 0, transparent 8px, #000 8px);
 }

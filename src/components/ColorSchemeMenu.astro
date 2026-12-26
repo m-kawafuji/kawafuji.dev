@@ -1,0 +1,125 @@
+---
+import ScoopedBorder from "./ScoopedBorder.astro";
+---
+
+<div class="relative">
+  <button
+    id="color-scheme-menu-button"
+    class="grid size-8 cursor-pointer rounded-full transition-opacity ease-out hover:opacity-70"
+    type="button"
+    aria-label="Select the color scheme"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="color-scheme-menu"
+  >
+    <span class="bg-current mask-(--color-scheme-icon) mask-size-[1.5rem] mask-center mask-no-repeat"></span>
+  </button>
+
+  <div class="absolute right-0 z-100 w-max">
+    <ScoopedBorder
+      as="ul"
+      id="color-scheme-menu"
+      class="hidden bg-yellow-50 dark:bg-gray-950"
+      role="menu"
+      aria-labelledby="color-scheme-menu-button"
+    >
+      <li
+        class="grid cursor-pointer grid-cols-[1rem_auto_1rem] items-center gap-2 px-3 py-2 before:size-4 before:bg-current before:mask-(--check-icon) before:mask-cover not-aria-checked:before:invisible focus:bg-[#f4f0c5] focus:outline-none dark:focus:bg-gray-800"
+        role="menuitemradio"
+        tabindex="-1"
+        aria-checked="false"
+        data-value="light"
+      >
+        Light
+      </li>
+      <li
+        class="grid cursor-pointer grid-cols-[1rem_auto_1rem] items-center gap-2 px-3 py-2 before:size-4 before:bg-current before:mask-(--check-icon) before:mask-cover not-aria-checked:before:invisible focus:bg-[#f4f0c5] focus:outline-none dark:focus:bg-gray-800"
+        role="menuitemradio"
+        tabindex="-1"
+        aria-checked="false"
+        data-value="dark"
+      >
+        Dark
+      </li>
+      <li
+        class="grid cursor-pointer grid-cols-[1rem_auto_1rem] items-center gap-2 px-3 py-2 before:size-4 before:bg-current before:mask-(--check-icon) before:mask-cover not-aria-checked:before:invisible focus:bg-[#f4f0c5] focus:outline-none dark:focus:bg-gray-800"
+        role="menuitemradio"
+        tabindex="-1"
+        aria-checked="false"
+        data-value="os"
+      >
+        OS default
+      </li>
+    </ScoopedBorder>
+  </div>
+</div>
+
+<style>
+  button {
+    --color-scheme-icon: url("../assets/sun-solid.svg");
+
+    :global([data-color-scheme="dark"]) & {
+      --color-scheme-icon: url("../assets/moon-solid.svg");
+    }
+
+    :global([data-color-scheme-os-default="true"]) & {
+      --color-scheme-icon: url("../assets/contrast-solid.svg");
+    }
+  }
+
+  [role="menuitemradio"] {
+    &::before {
+      --check-icon: url("../assets/check-solid.svg");
+    }
+  }
+</style>
+
+<script>
+  import { Menu } from "../scripts/menu";
+
+  document.addEventListener("astro:page-load", () => {
+    const colorSchemeMenuEl = document.getElementById("color-scheme-menu") as HTMLElement;
+
+    const colorSchemeMenu = new Menu(colorSchemeMenuEl, {
+      onSelect(selectedMenuItemEl) {
+        const colorScheme = selectedMenuItemEl.dataset.value;
+        if (colorScheme) {
+          setColorScheme(colorScheme);
+        }
+      },
+    });
+
+    setDefaultSelectedMenuItem();
+
+    function setColorScheme(colorScheme: string) {
+      if (colorScheme === "light" || colorScheme === "dark") {
+        document.documentElement.dataset.colorScheme = colorScheme;
+        document.documentElement.dataset.colorSchemeOsDefault = "false";
+        localStorage.setItem("color-scheme", colorScheme);
+        return;
+      }
+
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.colorScheme = prefersDark ? "dark" : "light";
+      document.documentElement.dataset.colorSchemeOsDefault = "true";
+      localStorage.removeItem("color-scheme");
+    }
+
+    function setDefaultSelectedMenuItem() {
+      const savedColorScheme = localStorage.getItem("color-scheme");
+
+      if (savedColorScheme) {
+        const selectedMenuItemEl = colorSchemeMenu.menuItemEls.find(
+          (menuItemEl) => menuItemEl.dataset.value === savedColorScheme,
+        );
+        selectedMenuItemEl?.setAttribute("aria-checked", "true");
+        return;
+      }
+
+      const selectedMenuItemEl = colorSchemeMenu.menuItemEls.find(
+        (menuItemEl) => menuItemEl.dataset.value === "os",
+      );
+      selectedMenuItemEl?.setAttribute("aria-checked", "true");
+    }
+  });
+</script>

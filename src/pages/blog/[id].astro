@@ -22,7 +22,7 @@ const { Content } = await render(blogEntry);
   <main>
     <Container>
       <article class="py-8">
-        <header class="border-b border-gray-400 pb-4">
+        <header class="border-b pb-4 dark:border-gray-400">
           <h1 class="text-3xl font-extrabold wrap-anywhere">{blogEntry.data.title}</h1>
           <p class="mt-2">
             <Time datetime={blogEntry.data.date} />

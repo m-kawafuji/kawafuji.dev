@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-
-import github from "../assets/github.svg";
+import GitHubDark from "../assets/github-dark.svg";
+import GitHubLight from "../assets/github-light.svg";
 import Container from "./Container.astro";
 ---
 
@@ -9,13 +8,16 @@ import Container from "./Container.astro";
   <Container>
     <div class="py-4">
       <ul class="flex justify-center" role="list">
-        <li class="w-8">
+        <li>
           <a
             href="https://github.com/m-kawafuji"
             target="_blank"
             class="transition-opacity ease-out hover:opacity-70"
           >
-            <Image src={github} alt="GitHub" width={32} height={32} />
+            <span class="block h-12 w-12" aria-label="GitHub">
+              <GitHubLight class="h-auto w-full dark:hidden" />
+              <GitHubDark class="h-auto w-full not-dark:hidden" />
+            </span>
           </a>
         </li>
       </ul>

@@ -2,9 +2,9 @@
 import { ClientRouter } from "astro:transitions";
 
 import GlobalFooter from "../components/GlobalFooter.astro";
+import GlobalHeader from "../components/GlobalHeader.astro";
 
 import "../styles/global.css";
-import GlobalHeader from "../components/GlobalHeader.astro";
 
 interface Props {
   title: string;
@@ -32,6 +32,35 @@ if (Astro.url.pathname !== "/") {
       rel="stylesheet"
     />
     <ClientRouter />
+    <script is:inline>
+      function validateColorScheme(colorScheme) {
+        return ["light", "dark"].includes(colorScheme);
+      }
+      function setColorScheme() {
+        const mediaQueryList = window.matchMedia("(prefers-color-scheme: dark)");
+
+        mediaQueryList.addEventListener("change", (event) => {
+          if (validateColorScheme(localStorage.getItem("color-scheme"))) {
+            return;
+          }
+          document.documentElement.dataset.colorScheme = event.matches ? "dark" : "light";
+        });
+
+        const colorScheme = localStorage.getItem("color-scheme");
+
+        if (validateColorScheme(colorScheme)) {
+          document.documentElement.dataset.colorScheme = colorScheme;
+          document.documentElement.dataset.colorSchemeOsDefault = "false";
+          return;
+        }
+
+        localStorage.removeItem("color-scheme");
+        document.documentElement.dataset.colorScheme = mediaQueryList.matches ? "dark" : "light";
+        document.documentElement.dataset.colorSchemeOsDefault = "true";
+      }
+      document.addEventListener("astro:after-swap", setColorScheme);
+      setColorScheme();
+    </script>
   </head>
   <body class="grid grid-rows-[auto_1fr_auto]">
     <GlobalHeader />
