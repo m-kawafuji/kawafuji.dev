@@ -5,13 +5,15 @@ import ScoopedBorder from "./ScoopedBorder.astro";
 <div class="relative">
   <button
     id="color-scheme-menu-button"
-    class="block size-8 cursor-pointer bg-current mask-(--color-scheme-icon) mask-size-[1.5rem] mask-center mask-no-repeat transition-opacity ease-out hover:opacity-70"
+    class="grid size-8 cursor-pointer rounded-full transition-opacity ease-out hover:opacity-70"
     type="button"
     aria-label="Select the color scheme"
     aria-haspopup="true"
     aria-expanded="false"
     aria-controls="color-scheme-menu"
-  ></button>
+  >
+    <span class="bg-current mask-(--color-scheme-icon) mask-size-[1.5rem] mask-center mask-no-repeat"></span>
+  </button>
 
   <div class="absolute right-0 w-max">
     <ScoopedBorder
