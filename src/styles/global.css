@@ -29,7 +29,7 @@
   .post-content {
     h2 {
       overflow-wrap: anywhere;
-      margin-top: calc(var(--spacing) * 10);
+      margin-top: --spacing(10);
       font-size: var(--text-2xl);
       font-weight: var(--font-weight-bold);
       line-height: 1.25;
@@ -37,19 +37,19 @@
 
     h3 {
       overflow-wrap: anywhere;
-      margin-top: calc(var(--spacing) * 8);
+      margin-top: --spacing(8);
       font-size: var(--text-xl);
       font-weight: var(--font-weight-bold);
       line-height: 1.25;
     }
 
     p {
-      margin-block: calc(var(--spacing) * 4);
+      margin-block: --spacing(4);
     }
 
     ul {
-      margin-block: calc(var(--spacing) * 4);
-      padding-left: calc(var(--spacing) * 4);
+      margin-block: --spacing(4);
+      padding-left: --spacing(4);
       list-style-type: disc;
     }
 
@@ -71,17 +71,17 @@
 
     pre {
       border-radius: var(--radius-lg);
-      margin-block: calc(var(--spacing) * 4);
-      max-width: calc(100vw - var(--spacing) * 8);
+      margin-block: --spacing(4);
+      max-width: calc(100vw - --spacing(8));
       overflow: auto;
-      padding: calc(var(--spacing) * 4);
+      padding: --spacing(4);
     }
 
     :not(pre) {
       > code {
         background-color: var(--color-yellow-100);
         border-radius: var(--radius-sm);
-        padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.25);
+        padding: --spacing(0.5) --spacing(1.25);
 
         @variant dark {
           background-color: var(--color-gray-800);
