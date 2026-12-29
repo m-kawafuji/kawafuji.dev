@@ -8,9 +8,15 @@ import Container from "./Container.astro";
     <div class="flex items-center justify-between py-4">
       <a
         href="/"
-        class="relative font-brand text-[#b61717] transition-opacity ease-out [-webkit-text-stroke:0.05em_var(--color-gray-950)] [paint-order:stroke] before:absolute before:top-[0.08em] before:left-[0.08em] before:-z-1 before:size-full before:text-gray-950 before:content-['Masashi_Kawafuji'] hover:opacity-70 dark:text-[#ffdd6e] dark:[-webkit-text-stroke:0.05em_#b61717] dark:before:text-[#b61717]"
+        class="relative font-brand text-[#b61717] transition-opacity ease-out [-webkit-text-stroke:0.05em_var(--color-gray-950)] [paint-order:stroke] hover:opacity-70 dark:text-[#ffdd6e] dark:[-webkit-text-stroke:0.05em_#b61717]"
       >
         Masashi Kawafuji
+        <span
+          class="absolute top-[0.08em] left-[0.08em] -z-1 size-full text-gray-950 dark:text-[#b61717]"
+          aria-hidden="true"
+        >
+          Masashi Kawafuji
+        </span>
       </a>
       <ColorSchemeMenu />
     </div>
